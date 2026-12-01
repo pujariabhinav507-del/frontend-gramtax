@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Login — GramTax</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="auth-page">
+  <div class="tricolor-strip"></div>
+
+  <header class="auth-header">
+    <a href="index.html" class="brand">
+      <span class="brand-mark">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-6h6v6"/>
+        </svg>
+      </span>
+      <span>GramTax<span class="brand-sub">Panchayat Admin</span></span>
+    </a>
+    <div style="display:flex;gap:10px;">
+      <a href="index.html" class="btn btn-outline btn-sm">← Back to Home</a>
+      <a href="citizen-login.html" class="btn btn-ghost btn-sm">Citizen Login</a>
+    </div>
+  </header>
+
+  <main class="auth-wrapper">
+    <div class="auth-card">
+      <div class="auth-aside admin-theme">
+        <div>
+          <span class="badge" style="background:rgba(217,119,6,0.24);color:#fde68a;">Authorized Panchayat Personnel</span>
+          <h2>GramTax Revenue &amp; Digital Media Console</h2>
+          <p>Oversee village property assessments, configure annual tax slabs, monitor digital payments, and dispatch WhatsApp/SMS reminders.</p>
+          <div class="auth-highlights">
+            <div class="auth-highlight-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Ward-Wise Collection Analytics</span>
+            </div>
+            <div class="auth-highlight-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Dynamic Tax Rate &amp; Cess Management</span>
+            </div>
+            <div class="auth-highlight-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Bulk SMS / WhatsApp / IVR Reminders</span>
+            </div>
+          </div>
+        </div>
+        <div style="font-size:0.8rem;color:#94a3b8;margin-top:24px;">
+          Restricted Government Administration Portal
+        </div>
+      </div>
+
+      <div class="auth-form-pane">
+        <h1>Admin Login</h1>
+        <p class="sub">Sign in with your Gram Panchayat Officer credentials</p>
+
+        <div id="adminLoginError" class="form-error" role="alert"></div>
+
+        <form id="adminLoginForm">
+          <div class="form-group">
+            <label for="adminUsername">Officer Email or Admin ID</label>
+            <input type="text" id="adminUsername" class="input" placeholder="admin@gramtax.gov.in" required />
+          </div>
+
+          <div class="form-group">
+            <label for="adminPassword">Password</label>
+            <input type="password" id="adminPassword" class="input" placeholder="Enter admin password" required />
+          </div>
+
+          <button type="submit" class="btn btn-accent btn-block btn-lg">Sign In to Admin Console</button>
+        </form>
+
+        <div class="demo-box">
+          <div class="demo-box-header">
+            <span>Demo Admin Credentials</span>
+            <button type="button" id="fillDemoAdmin" class="btn btn-outline btn-sm">Auto-Fill &amp; Login</button>
+          </div>
+          <div style="color:var(--text-muted);">
+            Username: <strong>admin@gramtax.gov.in</strong> (or <strong>ADM-01</strong>)<br />
+            Password: <strong>admin123</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('adminLoginForm');
+      const errBox = document.getElementById('adminLoginError');
+      const userInput = document.getElementById('adminUsername');
+      const pwInput = document.getElementById('adminPassword');
+
+      function attemptLogin(username, password) {
+        const state = GramTax.getState();
+        const needle = username.trim().toLowerCase();
+        const admin = state.admins.find(a =>
+          a.username.toLowerCase() === needle ||
+          a.id.toLowerCase() === needle
+        );
+
+        if (!admin || admin.password !== password) {
+          errBox.textContent = 'Invalid administrator credentials. Use the demo credentials below.';
+          errBox.classList.add('visible');
+          return;
+        }
+
+        errBox.classList.remove('visible');
+        GramTax.setSession({ role: 'admin', userId: admin.id, name: admin.name });
+        window.location.href = 'admin-portal.html';
+      }
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        attemptLogin(userInput.value, pwInput.value);
+      });
+
+      document.getElementById('fillDemoAdmin').addEventListener('click', () => {
+        userInput.value = 'admin@gramtax.gov.in';
+        pwInput.value = 'admin123';
+        attemptLogin(userInput.value, pwInput.value);
+      });
+    });
+  </script>
+</body>
+</html>

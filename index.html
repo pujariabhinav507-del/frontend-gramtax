@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GramTax — Digital House Tax Collection Portal</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="tricolor-strip"></div>
+
+  <!-- Navigation Header -->
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 10.5L12 3l9 7.5"/>
+            <path d="M5 9.5V21h14V9.5"/>
+            <path d="M9 21v-6h6v6"/>
+          </svg>
+        </span>
+        <span>
+          GramTax
+          <span class="brand-sub">Digital Panchayat Tax</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#features">Digital Media</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#portals">Portals</a>
+        <a href="#lookup">Check Tax</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="citizen-login.html" class="btn btn-outline btn-sm">Citizen Login</a>
+        <a href="admin-login.html" class="btn btn-primary btn-sm">Admin Login</a>
+        <button class="mobile-menu-btn" id="mobileMenuToggle" aria-label="Toggle Menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 6h18M3 12h18M3 18h18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="lookup">
+    <div class="container hero-grid">
+      <div>
+        <span class="hero-pill">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+          Digital India Gram Panchayat Initiative
+        </span>
+        <h1>Smart House Tax Collection <span>Through Digital Media</span></h1>
+        <p class="lead">
+          GramTax empowers citizens to view assessments, pay house tax via UPI, WhatsApp Pay, Net Banking or CSC centres, and receive instant verified digital receipts—while giving Panchayat administrators real-time collection insights.
+        </p>
+
+        <div class="hero-cta">
+          <a href="citizen-login.html" class="btn btn-primary btn-lg">
+            Citizen Login &amp; Pay Tax
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M5 12h14M13 5l7 7-7 7"/>
+            </svg>
+          </a>
+          <a href="admin-login.html" class="btn btn-outline btn-lg">
+            Admin Portal Login
+          </a>
+        </div>
+
+        <div class="hero-trust">
+          <div class="trust-item">
+            <strong id="homeStatProperties">7</strong>
+            <span>Assessed Properties</span>
+          </div>
+          <div class="trust-item">
+            <strong id="homeStatCollected">₹6,318</strong>
+            <span>FY 2026–27 Collected</span>
+          </div>
+          <div class="trust-item">
+            <strong>100%</strong>
+            <span>Digital Receipts &amp; Alerts</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Property Tax Lookup Widget -->
+      <div class="hero-card">
+        <div class="hero-card-header">
+          <div>
+            <h3>Quick Property Tax Lookup</h3>
+            <p style="font-size:0.83rem;color:var(--text-light);">Check house tax status without logging in</p>
+          </div>
+          <span class="badge badge-info">Live Portal</span>
+        </div>
+
+        <form id="quickLookupForm">
+          <div class="form-group">
+            <label for="lookupPropertyId">Enter Property ID</label>
+            <div style="display:flex;gap:8px;">
+              <input type="text" id="lookupPropertyId" class="input" placeholder="e.g. GT-W1-101" required />
+              <button type="submit" class="btn btn-primary">Check</button>
+            </div>
+          </div>
+        </form>
+
+        <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:0.78rem;color:var(--text-light);">
+          <span>Try IDs:</span>
+          <button type="button" class="btn btn-ghost btn-sm sample-id-btn" data-id="GT-W1-101" style="padding:3px 8px;">GT-W1-101</button>
+          <button type="button" class="btn btn-ghost btn-sm sample-id-btn" data-id="GT-W1-108" style="padding:3px 8px;">GT-W1-108</button>
+          <button type="button" class="btn btn-ghost btn-sm sample-id-btn" data-id="GT-W2-204" style="padding:3px 8px;">GT-W2-204</button>
+        </div>
+
+        <div id="quickLookupResult" class="quick-lookup-result" aria-live="polite"></div>
+
+        <div class="channels-strip">
+          <span class="channel-chip">UPI / BharatQR</span>
+          <span class="channel-chip">WhatsApp Pay</span>
+          <span class="channel-chip">SMS Alerts</span>
+          <span class="channel-chip">CSC Digital Seva</span>
+          <span class="channel-chip">Net Banking</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Digital Media Features -->
+  <section class="section section-white" id="features">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-eyebrow">Digital Media Channels</div>
+        <h2>Built for Transparent, Paperless Village Governance</h2>
+        <p>Reach every household using the digital media channels they already trust—mobile web, UPI QR codes, WhatsApp, SMS, and Village CSC kiosks.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3h-3z"/>
+            </svg>
+          </div>
+          <h3>UPI &amp; Dynamic QR Payment</h3>
+          <p>Instant scan-and-pay support for BHIM, GPay, PhonePe, and Paytm with zero manual reconciliation delays.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+          </div>
+          <h3>WhatsApp &amp; SMS Reminders</h3>
+          <p>Automated due-date alerts, early-bird rebate notices, and direct payment links sent directly to citizens' phones.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/>
+            </svg>
+          </div>
+          <h3>QR-Verified e-Receipts</h3>
+          <p>Downloadable and printable official tax receipts with tamper-evident transaction reference IDs and QR verification.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/>
+            </svg>
+          </div>
+          <h3>Ward-Wise Live Analytics</h3>
+          <p>Panchayat admins monitor ward collection targets, overdue defaulters, and digital adoption in real time.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
+            </svg>
+          </div>
+          <h3>Automated Slab &amp; Cess Engine</h3>
+          <p>Transparent rate calculation by construction type (RCC, Semi-Pucca, Kaccha, Commercial) with early-payment rebates.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </div>
+          <h3>CSC &amp; Assisted Kiosk Ready</h3>
+          <p>Villagers without smartphones can pay at Panchayat CSC desks while still receiving SMS confirmation and digital receipts.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="section" id="how-it-works">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-eyebrow">4 Simple Steps</div>
+        <h2>From Tax Assessment to Digital Receipt in Minutes</h2>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h4>Digital Assessment</h4>
+          <p>Admin registers properties with ward, square footage, and construction type; tax slabs auto-compute dues.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h4>Media Notification</h4>
+          <p>Citizens receive WhatsApp, SMS, or IVR voice reminders with their Property ID and early-bird rebate info.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h4>Instant Digital Pay</h4>
+          <p>Log into the Citizen Portal and settle dues using UPI/QR, Debit Card, Net Banking, or WhatsApp Pay.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">4</div>
+          <h4>Receipt &amp; Audit</h4>
+          <p>Citizen gets an instant printable e-Receipt; Panchayat ledger and Ward Reports update automatically.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portals Overview -->
+  <section class="section section-white" id="portals">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-eyebrow">Role-Based Access</div>
+        <h2>Dedicated Portals for Citizens &amp; Panchayat Admins</h2>
+      </div>
+
+      <div class="portal-cards">
+        <div class="portal-card portal-card-citizen">
+          <div>
+            <span class="badge badge-success" style="margin-bottom:12px;">For Residents &amp; Property Owners</span>
+            <h3>Citizen Self-Service Portal</h3>
+            <p style="color:var(--text-muted);margin-top:6px;">Manage all family properties, view tax breakdowns, pay securely via digital media, and download receipts anytime.</p>
+            <ul>
+              <li>Dashboard Overview</li>
+              <li>My Properties</li>
+              <li>Pay Tax (UPI/Card)</li>
+              <li>Digital Receipts</li>
+              <li>SMS/WhatsApp Alerts</li>
+              <li>Profile &amp; Preferences</li>
+            </ul>
+          </div>
+          <div>
+            <a href="citizen-login.html" class="btn btn-primary">Go to Citizen Login →</a>
+          </div>
+        </div>
+
+        <div class="portal-card portal-card-admin">
+          <div>
+            <span class="badge badge-warning" style="margin-bottom:12px;">For Panchayat Secretary &amp; Staff</span>
+            <h3>GramTax Admin Console</h3>
+            <p style="color:var(--text-muted);margin-top:6px;">Control tax rates, assess properties, track digital payments, broadcast media reminders, and export audit reports.</p>
+            <ul>
+              <li>Executive Overview</li>
+              <li>Properties Registry</li>
+              <li>Tax Rates Config</li>
+              <li>Payments Ledger</li>
+              <li>Digital Reminders</li>
+              <li>CSV/Print Reports</li>
+            </ul>
+          </div>
+          <div>
+            <a href="admin-login.html" class="btn btn-accent">Go to Admin Login →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand" style="color:#fff;margin-bottom:12px;">
+            <span class="brand-mark">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-6h6v6"/>
+              </svg>
+            </span>
+            <span>GramTax</span>
+          </div>
+          <p style="font-size:0.88rem;color:#94a3b8;max-width:300px;">
+            Digital House Tax Collection &amp; Citizen Engagement Platform for Gram Panchayats.
+          </p>
+        </div>
+        <div>
+          <h4>Portals</h4>
+          <ul>
+            <li><a href="index.html">Home Page</a></li>
+            <li><a href="citizen-login.html">Citizen Login</a></li>
+            <li><a href="admin-login.html">Admin Login</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Digital Channels</h4>
+          <ul>
+            <li><a href="#features">UPI &amp; BharatQR</a></li>
+            <li><a href="#features">WhatsApp &amp; SMS Pay</a></li>
+            <li><a href="#features">CSC Digital Seva</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Panchayat Helpdesk</h4>
+          <ul>
+            <li>Sundarpur Gram Panchayat</li>
+            <li>Toll-Free: 1800-120-4590</li>
+            <li>helpdesk@gramtax.gov.in</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 GramTax Digital Governance Portal. All rights reserved.</span>
+        <span>Built with HTML, CSS &amp; JavaScript</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const state = GramTax.getState();
+      const collected = state.payments
+        .filter(p => p.financialYear === state.financialYear)
+        .reduce((sum, p) => sum + Number(p.amount), 0);
+
+      document.getElementById('homeStatProperties').textContent = state.properties.length;
+      document.getElementById('homeStatCollected').textContent = GramTax.formatINR(collected);
+
+      const lookupInput = document.getElementById('lookupPropertyId');
+      const resultBox = document.getElementById('quickLookupResult');
+
+      function performLookup(propId) {
+        const current = GramTax.getState();
+        const prop = current.properties.find(p => p.id.toLowerCase() === propId.trim().toLowerCase());
+        resultBox.classList.add('active');
+        if (!prop) {
+          resultBox.innerHTML = `<div style="color:var(--danger);font-weight:600;">No property found matching "${GramTax.escapeHTML(propId)}". Try GT-W1-101 or GT-W1-108.</div>`;
+          return;
+        }
+        const calc = GramTax.calculatePropertyTax(prop, current);
+        resultBox.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <strong>${GramTax.escapeHTML(prop.id)} • ${GramTax.escapeHTML(prop.ownerName)}</strong>
+            ${GramTax.getStatusBadge(prop.status)}
+          </div>
+          <div style="font-size:0.84rem;color:var(--text-muted);margin-bottom:10px;">
+            ${GramTax.escapeHTML(prop.ward)} • ${GramTax.escapeHTML(calc.rateType)} (${prop.areaSqFt} sq.ft.)
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding-top:8px;border-top:1px solid var(--border);">
+            <span>Net Payable: <strong style="color:var(--primary-dark);font-size:1.05rem;">${GramTax.formatINR(calc.netPayable)}</strong></span>
+            <a href="citizen-login.html" class="btn btn-primary btn-sm">${prop.status === 'Paid' ? 'View Receipt' : 'Login & Pay'}</a>
+          </div>
+        `;
+      }
+
+      document.getElementById('quickLookupForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        performLookup(lookupInput.value);
+      });
+
+      document.querySelectorAll('.sample-id-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          lookupInput.value = btn.dataset.id;
+          performLookup(btn.dataset.id);
+        });
+      });
+
+      // Mobile menu simple toggle
+      const mobileBtn = document.getElementById('mobileMenuToggle');
+      const navLinks = document.querySelector('.nav-links');
+      mobileBtn.addEventListener('click', () => {
+        const isShown = navLinks.style.display === 'flex';
+        navLinks.style.display = isShown ? '' : 'flex';
+        navLinks.style.flexDirection = 'column';
+        navLinks.style.position = 'absolute';
+        navLinks.style.top = '72px';
+        navLinks.style.left = '0';
+        navLinks.style.right = '0';
+        navLinks.style.background = '#fff';
+        navLinks.style.padding = '16px 24px';
+        navLinks.style.borderBottom = '1px solid var(--border)';
+      });
+    });
+  </script>
+</body>
+</html>

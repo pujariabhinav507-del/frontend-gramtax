@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Console — GramTax</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="portal-layout">
+    <!-- Admin Sidebar -->
+    <aside class="sidebar admin-sidebar" id="portalSidebar">
+      <div class="sidebar-brand">
+        <a href="index.html" class="brand">
+          <span class="brand-mark">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-6h6v6"/>
+            </svg>
+          </span>
+          <span>GramTax<span class="brand-sub">Admin Console</span></span>
+        </a>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Admin Navigation">
+        <div class="nav-section-label">Governance</div>
+
+        <button class="sidebar-link active" data-tab="overview">
+          <span class="sidebar-link-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+            Overview
+          </span>
+        </button>
+
+        <button class="sidebar-link" data-tab="properties">
+          <span class="sidebar-link-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
+            Properties
+          </span>
+        </button>
+
+        <button class="sidebar-link" data-tab="tax-rates">
+          <span class="sidebar-link-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            Tax Rates
+          </span>
+        </button>
+
+        <button class="sidebar-link" data-tab="payments">
+          <span class="sidebar-link-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            Payments
+          </span>
+        </button>
+
+        <button class="sidebar-link" data-tab="reminders">
+          <span class="sidebar-link-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            Reminders
+          </span>
+          <span class="nav-count" id="adminUnpaidBadge" style="display:none;">0</span>
+        </button>
+
+        <button class="sidebar-link" data-tab="reports">
+          <span class="sidebar-link-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            Reports
+          </span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="sidebar-link" id="resetDemoBtn" style="margin-bottom:4px;">
+          <span class="sidebar-link-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            Reset Demo Data
+          </span>
+        </button>
+        <a href="index.html" class="sidebar-link" style="margin-bottom:4px;">
+          <span class="sidebar-link-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+            Home Page
+          </span>
+        </a>
+        <button class="sidebar-link" id="adminLogoutBtn" style="color:#f87171;">
+          <span class="sidebar-link-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            Sign Out
+          </span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="portal-main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="sidebarToggle" aria-label="Open Navigation">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+          </button>
+          <div class="topbar-title">
+            <h1 id="adminPageTitle">Overview</h1>
+            <p id="adminPanchayatMeta">Sundarpur Gram Panchayat • FY 2026–27</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button class="btn btn-outline btn-sm" id="topbarAddPropBtn">+ Add Property</button>
+          <div class="user-pill">
+            <div class="user-avatar" style="background:#0f172a;" id="adminAvatar">S</div>
+            <div class="user-meta">
+              <strong id="adminUserName">Suresh Tiwari</strong>
+              <span id="adminUserRole">Gram Panchayat Secretary</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="portal-content">
+        <!-- 1. OVERVIEW -->
+        <section id="sec-overview" class="portal-section active">
+          <div class="kpi-grid" id="adminKpiGrid"></div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <h3>Ward-Wise Tax Collection Progress</h3>
+                <span class="badge badge-info">Live FY</span>
+              </div>
+              <div class="card-body">
+                <div class="bar-chart" id="wardCollectionChart"></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3>Digital Media Collection Channels</h3>
+                <span class="badge badge-success">Paperless</span>
+              </div>
+              <div class="card-body">
+                <div class="bar-chart" id="channelBreakdownChart"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>Recent Digital Payments</h3>
+              <button class="btn btn-outline btn-sm" data-goto="payments">View Full Ledger</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Receipt ID</th>
+                    <th>Property</th>
+                    <th>Owner</th>
+                    <th>Channel</th>
+                    <th>Date</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="overviewRecentPayments"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. PROPERTIES -->
+        <section id="sec-properties" class="portal-section">
+          <div class="toolbar">
+            <div class="toolbar-group">
+              <input type="text" id="adminPropSearch" class="input" placeholder="Search ID, owner, address..." style="width:240px;" />
+              <select id="adminPropWardFilter" class="input" style="width:190px;">
+                <option value="ALL">All Wards</option>
+                <option value="Ward 1 - Gandhi Nagar">Ward 1 - Gandhi Nagar</option>
+                <option value="Ward 2 - Patel Chowk">Ward 2 - Patel Chowk</option>
+                <option value="Ward 3 - Lake View">Ward 3 - Lake View</option>
+                <option value="Ward 4 - Market Road">Ward 4 - Market Road</option>
+              </select>
+              <select id="adminPropStatusFilter" class="input" style="width:150px;">
+                <option value="ALL">All Statuses</option>
+                <option value="Paid">Paid</option>
+                <option value="Pending">Pending</option>
+                <option value="Overdue">Overdue</option>
+              </select>
+            </div>
+            <button class="btn btn-primary" id="openAddPropertyBtn">+ Register Property</button>
+          </div>
+
+          <div class="card">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Property ID</th>
+                    <th>Owner</th>
+                    <th>Ward</th>
+                    <th>Category</th>
+                    <th>Area</th>
+                    <th>Annual Tax</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="adminPropertiesBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. TAX RATES -->
+        <section id="sec-tax-rates" class="portal-section">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>House Tax Slabs &amp; Digital Rebate Configuration</h3>
+                <p style="font-size:0.83rem;color:var(--text-light);">Changes saved here automatically recalculate assessments across Citizen and Admin portals.</p>
+              </div>
+              <button class="btn btn-primary" id="saveTaxRatesBtn">Save Rate Changes</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Construction / Property Type</th>
+                    <th>Code</th>
+                    <th>Rate (₹ / sq.ft.)</th>
+                    <th>Sanitation Cess (%)</th>
+                    <th>Water Cess (₹ / yr)</th>
+                    <th>Digital Rebate (%)</th>
+                    <th>Late Penalty (% / mo)</th>
+                  </tr>
+                </thead>
+                <tbody id="taxRatesBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. PAYMENTS -->
+        <section id="sec-payments" class="portal-section">
+          <div class="toolbar">
+            <div class="toolbar-group">
+              <input type="text" id="adminPaySearch" class="input" placeholder="Search Receipt, Property or Owner..." style="width:260px;" />
+              <select id="adminPayChannelFilter" class="input" style="width:200px;">
+                <option value="ALL">All Digital Channels</option>
+                <option value="UPI / QR Code">UPI / QR Code</option>
+                <option value="WhatsApp Pay Link">WhatsApp Pay Link</option>
+                <option value="Debit / Credit Card">Debit / Credit Card</option>
+                <option value="Net Banking">Net Banking</option>
+                <option value="CSC Digital Seva">CSC Digital Seva</option>
+              </select>
+            </div>
+            <button class="btn btn-primary" id="openRecordPayBtn">+ Record CSC / Assisted Payment</button>
+          </div>
+
+          <div class="card">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Receipt ID</th>
+                    <th>Property ID</th>
+                    <th>Owner</th>
+                    <th>Ward</th>
+                    <th>Channel</th>
+                    <th>Txn Ref</th>
+                    <th>Date</th>
+                    <th>Amount</th>
+                    <th>Receipt</th>
+                  </tr>
+                </thead>
+                <tbody id="adminPaymentsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. REMINDERS -->
+        <section id="sec-reminders" class="portal-section">
+          <div class="grid-asym">
+            <div class="card">
+              <div class="card-header">
+                <h3>Dispatch Digital Media Reminder Campaign</h3>
+                <span class="badge badge-info">Multi-Channel</span>
+              </div>
+              <div class="card-body">
+                <form id="reminderForm">
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label for="remTargetGroup">Target Audience</label>
+                      <select id="remTargetGroup" class="input">
+                        <option value="UNPAID">All Unpaid &amp; Overdue Properties</option>
+                        <option value="OVERDUE">Overdue Defaulters Only</option>
+                        <option value="Ward 1 - Gandhi Nagar">Ward 1 - Gandhi Nagar (Unpaid)</option>
+                        <option value="Ward 2 - Patel Chowk">Ward 2 - Patel Chowk (Unpaid)</option>
+                        <option value="Ward 3 - Lake View">Ward 3 - Lake View (Unpaid)</option>
+                        <option value="Ward 4 - Market Road">Ward 4 - Market Road (Unpaid)</option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label for="remChannel">Digital Media Channel</label>
+                      <select id="remChannel" class="input">
+                        <option value="WhatsApp + SMS">WhatsApp + SMS (Recommended)</option>
+                        <option value="WhatsApp">WhatsApp Business Link</option>
+                        <option value="SMS">SMS Gateway</option>
+                        <option value="IVR Voice Call (Hindi)">IVR Automated Voice Call</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="remMessage">Reminder Message Template</label>
+                    <textarea id="remMessage" class="input" rows="3" required>Namaste! Your GramTax house tax for FY 2026–27 is pending. Pay digitally via UPI/QR or WhatsApp Pay link to avail instant e-receipt and avoid late fees.</textarea>
+                  </div>
+
+                  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+                    <span id="remTargetSummary" style="font-size:0.86rem;color:var(--text-muted);font-weight:600;"></span>
+                    <button type="submit" class="btn btn-primary">Send Digital Reminders Now</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3>Unpaid Properties Queue</h3>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Property</th>
+                      <th>Owner</th>
+                      <th>Due</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="remDefaultersBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>Sent Reminder Campaign Logs</h3>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Campaign ID</th>
+                    <th>Target Group</th>
+                    <th>Media Channel</th>
+                    <th>Recipients</th>
+                    <th>Delivery Rate</th>
+                    <th>Sent At</th>
+                  </tr>
+                </thead>
+                <tbody id="remLogsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. REPORTS -->
+        <section id="sec-reports" class="portal-section">
+          <div class="toolbar no-print">
+            <div class="toolbar-group">
+              <label for="reportTypeSelect" style="margin-bottom:0;">Report Type:</label>
+              <select id="reportTypeSelect" class="input" style="width:260px;">
+                <option value="ward">Ward-Wise Collection Summary</option>
+                <option value="defaulters">Pending &amp; Overdue Defaulters Report</option>
+                <option value="channels">Digital Media Channel Analytics</option>
+              </select>
+            </div>
+            <div class="toolbar-group">
+              <button class="btn btn-outline" id="exportCsvBtn">Export CSV</button>
+              <button class="btn btn-primary" onclick="window.print()">Print Report</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 id="reportHeading">Ward-Wise Collection Summary</h3>
+                <p id="reportSubheading" style="font-size:0.82rem;color:var(--text-light);">Sundarpur Gram Panchayat • FY 2026–27</p>
+              </div>
+              <span class="badge badge-success">Audit Ready</span>
+            </div>
+            <div class="table-wrap">
+              <table id="reportTable">
+                <thead id="reportHead"></thead>
+                <tbody id="reportBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add Property Modal -->
+  <div class="modal-backdrop" id="addPropertyModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Register New Village Property</h3>
+        <button class="btn btn-ghost btn-sm" id="closeAddPropModal">✕</button>
+      </div>
+      <form id="addPropertyForm">
+        <div class="modal-body">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="newPropId">Property ID</label>
+              <input type="text" id="newPropId" class="input" placeholder="e.g. GT-W1-125" required />
+            </div>
+            <div class="form-group">
+              <label for="newPropCitizen">Owner (Registered Citizen)</label>
+              <select id="newPropCitizen" class="input"></select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="newPropWard">Ward</label>
+              <select id="newPropWard" class="input">
+                <option>Ward 1 - Gandhi Nagar</option>
+                <option>Ward 2 - Patel Chowk</option>
+                <option>Ward 3 - Lake View</option>
+                <option>Ward 4 - Market Road</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="newPropType">Construction Category</label>
+              <select id="newPropType" class="input">
+                <option value="RCC">Residential (RCC / Pucca)</option>
+                <option value="SEMI">Residential (Semi-Pucca)</option>
+                <option value="KACCHA">Residential (Kaccha / Kutir)</option>
+                <option value="COMM">Commercial / Shop</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="newPropArea">Area (sq. ft.)</label>
+              <input type="number" id="newPropArea" class="input" min="100" value="1000" required />
+            </div>
+            <div class="form-group">
+              <label for="newPropFloors">Floors</label>
+              <input type="number" id="newPropFloors" class="input" min="1" max="5" value="1" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="newPropAddress">Street / Landmark Address</label>
+            <input type="text" id="newPropAddress" class="input" placeholder="House No. / Plot / Landmark" required />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" id="cancelAddPropBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save &amp; Assess Property</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Record Assisted/CSC Payment Modal -->
+  <div class="modal-backdrop" id="recordPaymentModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Record Assisted / CSC Payment</h3>
+        <button class="btn btn-ghost btn-sm" id="closeRecordPayModal">✕</button>
+      </div>
+      <form id="recordPaymentForm">
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="recPayPropSelect">Select Unpaid Property</label>
+            <select id="recPayPropSelect" class="input" required></select>
+          </div>
+          <div class="form-group">
+            <label for="recPayChannel">Payment Channel</label>
+            <select id="recPayChannel" class="input">
+              <option value="CSC Digital Seva">CSC Digital Seva</option>
+              <option value="UPI / QR Code">UPI / QR Code (Counter Scan)</option>
+              <option value="WhatsApp Pay Link">WhatsApp Pay Link</option>
+            </select>
+          </div>
+          <div id="recPayPreview" style="padding:12px;background:var(--surface-alt);border-radius:var(--radius-md);font-size:0.9rem;"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" id="cancelRecordPayBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Issue Digital Receipt</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Receipt Modal -->
+  <div class="modal-backdrop" id="receiptModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Official Digital Tax Receipt</h3>
+        <button class="btn btn-ghost btn-sm" id="closeReceiptModal">✕</button>
+      </div>
+      <div class="modal-body" id="receiptModalBody"></div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" id="closeReceiptModalBtn">Close</button>
+        <button class="btn btn-primary" onclick="window.print()">Print / Save PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
